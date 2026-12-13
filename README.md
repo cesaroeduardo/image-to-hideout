@@ -128,7 +128,7 @@ Each example shows the input image on top and, below it, the black and white ver
   </tr>
 </table>
 
-**Bad inputs** (red X): 3D renders and photo-like images. Shading, gradients and shadows fall below the threshold and become solid blobs.
+**Bad inputs** (red X): 3D renders, photo-like images and real photos. Shading, gradients and shadows fall below the threshold and become solid blobs.
 
 <table>
   <tr>
@@ -137,7 +137,21 @@ Each example shows the input image on top and, below it, the black and white ver
     <td align="center"><img src="examples/bad/cube-3d.png" alt="3D cube with lighting" width="130"><br><img src="examples/bad/cube-3d-threshold.png" alt="3D cube with lighting, as the tool sees it after the threshold" width="130"><br><sub>3D cube with lighting</sub></td>
     <td align="center"><img src="examples/bad/landscape-photo.png" alt="Photo-like landscape" width="130"><br><img src="examples/bad/landscape-photo-threshold.png" alt="Photo-like landscape, as the tool sees it after the threshold" width="130"><br><sub>Photo-like landscape</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="examples/bad/portrait-photo.png" alt="Real photo: portrait" width="130"><br><img src="examples/bad/portrait-photo-threshold.png" alt="Real photo: portrait, as the tool sees it after the threshold" width="130"><br><sub>Real photo: portrait</sub></td>
+    <td align="center"><img src="examples/bad/cat-photo.png" alt="Real photo: cat" width="130"><br><img src="examples/bad/cat-photo-threshold.png" alt="Real photo: cat, as the tool sees it after the threshold" width="130"><br><sub>Real photo: cat</sub></td>
+    <td align="center"><img src="examples/bad/street-photo.png" alt="Real photo: city street" width="130"><br><img src="examples/bad/street-photo-threshold.png" alt="Real photo: city street, as the tool sees it after the threshold" width="130"><br><sub>Real photo: city street</sub></td>
+    <td align="center"><img src="examples/bad/city-skyline-photo.png" alt="Real photo: city skyline" width="130"><br><img src="examples/bad/city-skyline-photo-threshold.png" alt="Real photo: city skyline, as the tool sees it after the threshold" width="130"><br><sub>Real photo: city skyline</sub></td>
+  </tr>
 </table>
+
+
+**Photo credits** (real photos, all CC0, cropped to a square and resized):
+
+- Portrait: [Monochrome woman face glitter (Unsplash)](https://commons.wikimedia.org/wiki/File:Monochrome_woman_face_glitter_(Unsplash).jpg) by Matheus Ferrero, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Cat: [Tabby cat with blue eyes](https://commons.wikimedia.org/wiki/File:Tabby_cat_with_blue_eyes-3336579.jpg) by AdinaVoicu, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- City street: [Snowy Sainte-Famille Street in Quebec City](https://commons.wikimedia.org/wiki/File:Snowy_Sainte-Famille_Street_in_Quebec_City.jpg) by Wilfredo Rodríguez (Wilfredor), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- City skyline: [Kondiaronk Belvedere, Montreal city, Canada](https://commons.wikimedia.org/wiki/File:Kondiaronk_Belvedere,_Montreal_city,_Canada.jpg) by Wilfredo Rodríguez (Wilfredor), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## For AI agents
 
@@ -194,7 +208,7 @@ A `.hideout` file is JSON with `version`, `language`, `hideout_name`, `hideout_h
 - `examples/toucan-source.png`: the original pixel art toucan used to make the in-game example.
 - `examples/toucan-in-game.jpg`: in-game screenshot of that toucan drawing.
 - `examples/good/`: flat, monochrome input images that work well, each with its thresholded version (`*-threshold.png`).
-- `examples/bad/`: 3D and photo-like input images that give poor results, each with its thresholded version (`*-threshold.png`).
+- `examples/bad/`: 3D, photo-like and real photo input images that give poor results, each with its thresholded version (`*-threshold.png`).
 
 ## License
 
