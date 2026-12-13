@@ -36,7 +36,7 @@ python -m image_to_hideout.main <imagem> <saida.hideout> --template <modelo.hide
 Exemplo com os arquivos do repositório:
 
 ```bash
-python -m image_to_hideout.main examples/heart.png heart.hideout --template examples/grama.hideout
+python -m image_to_hideout.main examples/heart.pgm heart.hideout --template examples/grama.hideout
 ```
 
 | Opção | O que faz | Padrão |
@@ -90,7 +90,7 @@ O `.hideout` é um JSON com `version`, `language`, `hideout_name`, `hideout_hash
 
 ### Exemplos
 
-- `examples/heart.png`: imagem de teste.
+- `examples/heart.pgm`: imagem de teste (pixel art de um coração).
 - `examples/grama.hideout`: modelo de hideout (Canal Hideout) com uma decoração.
 - `examples/toucan.hideout`: exemplo de resultado, o desenho de um tucano.
 
@@ -136,7 +136,7 @@ python -m image_to_hideout.main <image> <output.hideout> --template <template.hi
 Example with the repository files:
 
 ```bash
-python -m image_to_hideout.main examples/heart.png heart.hideout --template examples/grama.hideout
+python -m image_to_hideout.main examples/heart.pgm heart.hideout --template examples/grama.hideout
 ```
 
 | Option | What it does | Default |
@@ -190,7 +190,7 @@ A `.hideout` file is JSON with `version`, `language`, `hideout_name`, `hideout_h
 
 ### Examples
 
-- `examples/heart.png`: test image.
+- `examples/heart.pgm`: test image (pixel art heart).
 - `examples/grama.hideout`: hideout template (Canal Hideout) with one decoration.
 - `examples/toucan.hideout`: example output, a toucan drawing.
 
