@@ -71,11 +71,14 @@ A hideout holds at most 750 items, including functional elements. If the drawing
 
 ## Import in game
 
+> [!CAUTION]
+> Back up your current hideout before importing: click **Export** and save the file. Importing replaces your current layout, and the backup is the only way to get it back.
+
 1. Go to your hideout and open edit mode.
-2. Click **Import** in the toolbar at the bottom of the screen.
+2. Click **Import** in the toolbar at the bottom center of the screen (highlighted in red in the image below).
 3. Choose the generated `.hideout` file.
 
-Tip: export your hideout before importing, so you can go back to the previous layout.
+![The Import button highlighted in red in the hideout edit toolbar](examples/import-button.jpg)
 
 ## Tips
 
