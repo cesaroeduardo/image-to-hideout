@@ -2,7 +2,16 @@
 
 Turns an image into a drawing made of decorations in your **Path of Exile 2** hideout. The tool reads the image, picks the dark pixels and places one decoration on each of them, producing a `.hideout` file you can import in game.
 
-![A toucan drawing made of decorations in a Path of Exile 2 hideout](examples/toucan-in-game.jpg)
+<table>
+  <tr>
+    <th align="center">Input image</th>
+    <th align="center">Result in game</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="examples/toucan-source.png" alt="Input image: pixel art toucan with the text le toucan has arrived" width="440"></td>
+    <td align="center"><img src="examples/toucan-in-game.jpg" alt="Result in game: a toucan drawing made of decorations in a Path of Exile 2 hideout" width="440"></td>
+  </tr>
+</table>
 
 *Result in game. Import [`examples/toucan-in-game.hideout`](examples/toucan-in-game.hideout) to try it yourself.*
 
@@ -97,6 +106,7 @@ A `.hideout` file is JSON with `version`, `language`, `hideout_name`, `hideout_h
 - `examples/grama.hideout`: hideout template (Canal Hideout) with one decoration.
 - `examples/toucan.hideout`: example output, a toucan drawing.
 - `examples/toucan-in-game.hideout`: a toucan drawing as exported from the game.
+- `examples/toucan-source.png`: the original pixel art toucan used to make the in-game example.
 - `examples/toucan-in-game.jpg`: in-game screenshot of that toucan drawing.
 
 ## License
