@@ -1,106 +1,6 @@
 # image-to-hideout
 
-**Português** | [English below](#english)
-
-## Português
-
-Transforma uma imagem em um desenho feito com decorações no seu hideout do **Path of Exile 2**. O programa lê a imagem, separa os pixels escuros e coloca uma decoração em cada um deles, gerando um arquivo `.hideout` que pode ser importado no jogo.
-
-### Requisitos
-
-- Python 3.10 ou superior
-- Pillow e numpy (instalados pelo `requirements.txt`)
-
-### Instalação
-
-```bash
-git clone https://github.com/cesaroeduardo/image-to-hideout.git
-cd image-to-hideout
-pip install -r requirements.txt
-```
-
-### Exportar um modelo do jogo
-
-1. Entre no seu hideout e abra o modo de edição.
-2. Se quiser escolher as decorações do desenho, coloque no hideout uma ou duas decorações e deixe-as por último (elas serão usadas como "pixels").
-3. Clique em **Export** na barra de ferramentas na parte de baixo da tela e salve o arquivo `.hideout`.
-
-Usar um modelo é recomendado: ele mantém o stash, o waypoint, os NPCs e as outras estações no lugar.
-
-### Uso
-
-```bash
-python -m image_to_hideout.main <imagem> <saida.hideout> --template <modelo.hideout>
-```
-
-Exemplo com os arquivos do repositório:
-
-```bash
-python -m image_to_hideout.main examples/heart.pgm heart.hideout --template examples/grama.hideout
-```
-
-| Opção | O que faz | Padrão |
-| --- | --- | --- |
-| `image` | Imagem de entrada (PNG, JPG etc.) | obrigatório |
-| `output` | Arquivo `.hideout` de saída | obrigatório |
-| `--template` | Hideout base exportado do jogo, preserva os elementos funcionais | nenhum (se o arquivo de saída já existir, ele é usado como modelo) |
-| `--spacing` | Espaçamento entre as decorações, em unidades do hideout | 3 |
-| `--scale` | Escala da imagem antes de converter | 1.0 |
-| `--threshold` | Limite de preto e branco, de 0 a 255 | 128 |
-| `--center-x`, `--center-y` | Centro do desenho no hideout | posição do waypoint do modelo (ou 759, 648) |
-| `--rotate` | Rotação da imagem em graus | -135 |
-| `--flip-h` | Espelha a imagem na horizontal | ativado |
-| `--no-flip-h` | Desativa o espelhamento horizontal | |
-| `--flip-v` | Espelha a imagem na vertical | desativado |
-| `--seed` | Semente aleatória, para repetir o mesmo resultado | nenhuma |
-
-A rotação de -135 graus e o espelhamento horizontal padrão deixam a imagem alinhada com a visão isométrica do jogo. Se o desenho aparecer torto ou invertido, ajuste `--rotate` e `--no-flip-h`.
-
-### Como as decorações são escolhidas
-
-- Cada pixel escuro da imagem vira uma decoração.
-- O programa mede a densidade de pixels escuros numa janela 3x3 ao redor de cada pixel.
-- Com `--template`, ele usa as decorações que estão no modelo: a penúltima vira os pixels de áreas densas e a última vira os de áreas esparsas. Se o modelo tiver só uma decoração, ela é usada nas duas.
-- Sem modelo, usa "Faridun Cloth" nas áreas densas e "Fringe Moss" nas áreas esparsas.
-- A rotação de cada decoração é aleatória (use `--seed` para repetir).
-- As decorações antigas do modelo são removidas e os elementos funcionais (stash, waypoint, estações, NPCs) são mantidos.
-
-### Limite de 750 itens
-
-O hideout aceita no máximo 750 itens, contando os elementos funcionais. Se o desenho passar disso, o programa remove pixels de forma uniforme até caber e avisa no terminal. Para reduzir, diminua a imagem com `--scale` (por exemplo `--scale 0.5`) ou use uma imagem menor.
-
-### Importar no jogo
-
-1. Entre no hideout e abra o modo de edição.
-2. Clique em **Import** na barra de ferramentas na parte de baixo da tela.
-3. Escolha o arquivo `.hideout` gerado.
-
-Dica: exporte o seu hideout antes de importar, assim você consegue voltar ao layout anterior.
-
-### Dicas
-
-- Use imagens com bastante contraste, de preferência desenho preto em fundo branco.
-- Ajuste `--threshold` se partes claras demais sumirem (aumente) ou se o fundo virar pixel (diminua).
-- Use `--scale` para controlar o tamanho e a quantidade de decorações.
-- Pixel art e logos simples costumam dar os melhores resultados.
-
-### Formato do arquivo
-
-O `.hideout` é um JSON com `version`, `language`, `hideout_name`, `hideout_hash` e `doodads`. Cada doodad tem `hash` (tipo do objeto), `x`, `y`, `r` (rotação de 0 a 65535) e `fv` (variante).
-
-### Exemplos
-
-- `examples/heart.pgm`: imagem de teste (pixel art de um coração).
-- `examples/grama.hideout`: modelo de hideout (Canal Hideout) com uma decoração.
-- `examples/toucan.hideout`: exemplo de resultado, o desenho de um tucano.
-
-### Licença
-
-MIT. Veja [LICENSE](LICENSE).
-
-Feito por Eduardo de Cesaro (@reidophotoshops)
-
----
+**English** | [Português abaixo](#português)
 
 ## English
 
@@ -199,3 +99,103 @@ A `.hideout` file is JSON with `version`, `language`, `hideout_name`, `hideout_h
 MIT. See [LICENSE](LICENSE).
 
 Made by Eduardo de Cesaro (@reidophotoshops)
+
+---
+
+## Português
+
+Transforma uma imagem em um desenho feito com decorações no seu hideout do **Path of Exile 2**. O programa lê a imagem, separa os pixels escuros e coloca uma decoração em cada um deles, gerando um arquivo `.hideout` que pode ser importado no jogo.
+
+### Requisitos
+
+- Python 3.10 ou superior
+- Pillow e numpy (instalados pelo `requirements.txt`)
+
+### Instalação
+
+```bash
+git clone https://github.com/cesaroeduardo/image-to-hideout.git
+cd image-to-hideout
+pip install -r requirements.txt
+```
+
+### Exportar um modelo do jogo
+
+1. Entre no seu hideout e abra o modo de edição.
+2. Se quiser escolher as decorações do desenho, coloque no hideout uma ou duas decorações e deixe-as por último (elas serão usadas como "pixels").
+3. Clique em **Export** na barra de ferramentas na parte de baixo da tela e salve o arquivo `.hideout`.
+
+Usar um modelo é recomendado: ele mantém o stash, o waypoint, os NPCs e as outras estações no lugar.
+
+### Uso
+
+```bash
+python -m image_to_hideout.main <imagem> <saida.hideout> --template <modelo.hideout>
+```
+
+Exemplo com os arquivos do repositório:
+
+```bash
+python -m image_to_hideout.main examples/heart.pgm heart.hideout --template examples/grama.hideout
+```
+
+| Opção | O que faz | Padrão |
+| --- | --- | --- |
+| `image` | Imagem de entrada (PNG, JPG etc.) | obrigatório |
+| `output` | Arquivo `.hideout` de saída | obrigatório |
+| `--template` | Hideout base exportado do jogo, preserva os elementos funcionais | nenhum (se o arquivo de saída já existir, ele é usado como modelo) |
+| `--spacing` | Espaçamento entre as decorações, em unidades do hideout | 3 |
+| `--scale` | Escala da imagem antes de converter | 1.0 |
+| `--threshold` | Limite de preto e branco, de 0 a 255 | 128 |
+| `--center-x`, `--center-y` | Centro do desenho no hideout | posição do waypoint do modelo (ou 759, 648) |
+| `--rotate` | Rotação da imagem em graus | -135 |
+| `--flip-h` | Espelha a imagem na horizontal | ativado |
+| `--no-flip-h` | Desativa o espelhamento horizontal | |
+| `--flip-v` | Espelha a imagem na vertical | desativado |
+| `--seed` | Semente aleatória, para repetir o mesmo resultado | nenhuma |
+
+A rotação de -135 graus e o espelhamento horizontal padrão deixam a imagem alinhada com a visão isométrica do jogo. Se o desenho aparecer torto ou invertido, ajuste `--rotate` e `--no-flip-h`.
+
+### Como as decorações são escolhidas
+
+- Cada pixel escuro da imagem vira uma decoração.
+- O programa mede a densidade de pixels escuros numa janela 3x3 ao redor de cada pixel.
+- Com `--template`, ele usa as decorações que estão no modelo: a penúltima vira os pixels de áreas densas e a última vira os de áreas esparsas. Se o modelo tiver só uma decoração, ela é usada nas duas.
+- Sem modelo, usa "Faridun Cloth" nas áreas densas e "Fringe Moss" nas áreas esparsas.
+- A rotação de cada decoração é aleatória (use `--seed` para repetir).
+- As decorações antigas do modelo são removidas e os elementos funcionais (stash, waypoint, estações, NPCs) são mantidos.
+
+### Limite de 750 itens
+
+O hideout aceita no máximo 750 itens, contando os elementos funcionais. Se o desenho passar disso, o programa remove pixels de forma uniforme até caber e avisa no terminal. Para reduzir, diminua a imagem com `--scale` (por exemplo `--scale 0.5`) ou use uma imagem menor.
+
+### Importar no jogo
+
+1. Entre no hideout e abra o modo de edição.
+2. Clique em **Import** na barra de ferramentas na parte de baixo da tela.
+3. Escolha o arquivo `.hideout` gerado.
+
+Dica: exporte o seu hideout antes de importar, assim você consegue voltar ao layout anterior.
+
+### Dicas
+
+- Use imagens com bastante contraste, de preferência desenho preto em fundo branco.
+- Ajuste `--threshold` se partes claras demais sumirem (aumente) ou se o fundo virar pixel (diminua).
+- Use `--scale` para controlar o tamanho e a quantidade de decorações.
+- Pixel art e logos simples costumam dar os melhores resultados.
+
+### Formato do arquivo
+
+O `.hideout` é um JSON com `version`, `language`, `hideout_name`, `hideout_hash` e `doodads`. Cada doodad tem `hash` (tipo do objeto), `x`, `y`, `r` (rotação de 0 a 65535) e `fv` (variante).
+
+### Exemplos
+
+- `examples/heart.pgm`: imagem de teste (pixel art de um coração).
+- `examples/grama.hideout`: modelo de hideout (Canal Hideout) com uma decoração.
+- `examples/toucan.hideout`: exemplo de resultado, o desenho de um tucano.
+
+### Licença
+
+MIT. Veja [LICENSE](LICENSE).
+
+Feito por Eduardo de Cesaro (@reidophotoshops)
