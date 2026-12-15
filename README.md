@@ -214,7 +214,7 @@ A `.hideout` file is JSON with `version`, `language`, `hideout_name`, `hideout_h
 
 MIT. See [LICENSE](LICENSE).
 
-Made by Eduardo de Cesaro ([@reidophotoshops](https://x.com/reidophotoshops))
+Made by Eduardo de Cesaro ([@cesaroeduardo](https://x.com/cesaroeduardo))
 
 If this tool was useful, you can support me on [Buy Me a Coffee](https://buymeacoffee.com/reidophotoshops).
 
